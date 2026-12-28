@@ -1,0 +1,37 @@
+---
+// Seeded so the stars land in the same place on every build.
+let seed = 11;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const stars = Array.from({ length: 190 }, () => ({ x: rnd() * 1600, y: rnd() * 640, r: 0.7 + rnd() ** 4 * 3, o: 0.45 + rnd() * 0.55 }))
+  // Keep the area behind the headline clear.
+  .filter((s) => s.x > 760 || s.y < 170);
+---
+<svg class="sky" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="air" x2="0" y2="1"><stop stop-color="#062531" /><stop offset=".6" stop-color="#0f5566" /><stop offset=".85" stop-color="#5fa39c" /></linearGradient>
+    <linearGradient id="tube" x2="0" y2="1"><stop stop-color="#fffbe8" /><stop offset="1" stop-color="#a9c0b8" /></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#air)" />
+  {stars.map((s) => <circle cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.r.toFixed(2)} opacity={s.o.toFixed(2)} fill="#f7f3da" />)}
+  <g class="meteors" stroke="#f7f3da" stroke-linecap="round"><path d="M1010 90l-120 62" stroke-width="3" /><path d="M1390 210l-80 42" stroke-width="2" /></g>
+  <path d="M0 720C220 640 380 700 560 670S900 590 1120 640s320 10 480-40v300H0z" fill="#2f7a7c" />
+  <path d="M0 790C260 720 460 770 700 740s420-60 900-20v180H0z" fill="#135160" />
+  <path d="M0 880C420 850 760 850 980 790c180-48 400-50 620-10v120H0z" fill="#062531" />
+  <g>
+    <path d="M1262 610L1190 800M1262 610L1334 802M1262 610L1268 812" stroke="#031820" stroke-width="13" stroke-linecap="round" />
+    <g transform="rotate(-36 1262 590)">
+      <rect x="1130" y="552" width="270" height="76" rx="6" fill="url(#tube)" />
+      <rect x="1392" y="544" width="40" height="92" rx="6" fill="#e8553f" />
+      <rect x="1092" y="570" width="42" height="40" rx="4" fill="#031820" />
+      <rect x="1066" y="578" width="30" height="24" rx="4" fill="#e8553f" />
+      <rect x="1170" y="526" width="110" height="18" rx="6" fill="#031820" />
+      <path d="M1190 544v10M1260 544v10" stroke="#031820" stroke-width="7" />
+    </g>
+    <circle cx="1262" cy="610" r="21" fill="#031820" />
+  </g>
+  <g fill="#031820">
+    <circle cx="1010" cy="630" r="25" />
+    <path d="M974 806c-2-70-4-142 36-142s42 74 42 142z" />
+    <path d="M1032 684l52-6" stroke="#031820" stroke-width="16" stroke-linecap="round" />
+  </g>
+</svg>

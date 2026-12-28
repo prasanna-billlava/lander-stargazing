@@ -1,0 +1,25 @@
+---
+interface Props { kind: string }
+const { kind } = Astro.props;
+const cluster = [[78,70,7],[112,58,6],[130,92,8],[94,104,9],[70,128,6],[118,134,5],[148,122,4],[56,96,3],[102,82,3],[138,66,3],[88,146,3],[152,98,2.5],[64,60,2.5],[108,114,2.5]];
+---
+<svg viewBox="0 0 200 200" aria-hidden="true">
+  <circle cx="100" cy="100" r="98" fill="#031820" />
+  {kind === 'moon' && (
+    <g>
+      <circle cx="100" cy="100" r="66" fill="#f1ecd2" />
+      <g fill="#cfcdb8"><ellipse cx="82" cy="76" rx="20" ry="15" /><ellipse cx="74" cy="114" rx="13" ry="17" /><circle cx="106" cy="128" r="8" /><circle cx="112" cy="94" r="6" /></g>
+      <path d="M100 34a66 66 0 0 1 0 132c34-32 34-100 0-132z" fill="#0b2d39" />
+    </g>
+  )}
+  {kind === 'saturn' && (
+    <g transform="rotate(-18 100 100)">
+      <ellipse cx="100" cy="100" rx="74" ry="20" fill="none" stroke="#d9c79a" stroke-width="9" />
+      <circle cx="100" cy="100" r="36" fill="#f0dca6" />
+      <path d="M65 92h70M66 110h68" stroke="#d4b877" stroke-width="5" />
+      <path d="M26 100a74 20 0 0 0 148 0" fill="none" stroke="#f7edcd" stroke-width="9" />
+      <circle cx="172" cy="62" r="2.5" fill="#fff" />
+    </g>
+  )}
+  {kind === 'cluster' && cluster.map(([x, y, r]) => <g fill="#d5f0f5"><circle cx={x} cy={y} r={r * 1.9} opacity=".18" /><circle cx={x} cy={y} r={r * 0.7} /></g>)}
+</svg>

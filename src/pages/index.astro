@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Sky from '../components/Sky.astro';
+import Eyepiece from '../components/Eyepiece.astro';
+import { site } from '../data/site';
+const mail = `mailto:${site.email}?subject=${encodeURIComponent('Book a stargazing night')}&body=${encodeURIComponent('Preferred date:\nNumber of adults:\nNumber of children:\n')}`;
+---
+<Base title={site.title} description={site.description}>
+  <div class="hero">
+    <Sky />
+    <header class="wrap">
+      <a class="logo" href="#main">{site.name}</a>
+      <nav aria-label="Main">
+        <a href="#sights">What you’ll see</a>
+        <a href="#evening">The evening</a>
+        <a href="#book">Book</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap">
+      <h1>{site.headline}</h1>
+      <p>{site.intro}</p>
+      <a class="button" href="#book">Book a night</a>
+    </main>
+  </div>
+
+  <section id="sights" class="wrap">
+    <h2>Through the eyepiece</h2>
+    <div class="sights">
+      {site.sights.map((s) => <article><Eyepiece kind={s.kind} /><h3>{s.name}</h3><p>{s.text}</p></article>)}
+    </div>
+    <p class="note">{site.sightsNote}</p>
+  </section>
+
+  <section id="evening" class="teal">
+    <div class="wrap">
+      <h2>Two hours, from dusk</h2>
+      <ol>{site.evening.map((e) => <li><span>{e.time}</span><h3>{e.title}</h3><p>{e.text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="wrap faq">
+    <h2>Before you come</h2>
+    <div>{site.faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </section>
+
+  <section id="book" class="coral">
+    <div class="wrap book">
+      <div>
+        <h2>Pick a clear night</h2>
+        <p class="price">{site.price}</p>
+        <p>{site.priceNote}</p>
+      </div>
+      <div>
+        <ul>{site.included.map((i) => <li>{i}</li>)}</ul>
+        <a class="button dark" href={mail}>Email us to book</a>
+        <p class="email">{site.email}</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">© {new Date().getFullYear()} {site.name}</footer>
+</Base>
