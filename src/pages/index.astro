@@ -10,7 +10,10 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent('Book a stargazi
     <Sky />
     <header class="wrap">
       <a class="logo" href="#main">{site.name}</a>
-      <nav aria-label="Main">
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav" aria-label="Main">
         <a href="#sights">What you’ll see</a>
         <a href="#evening">The evening</a>
         <a href="#book">Book</a>
@@ -60,3 +63,24 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent('Book a stargazi
 
   <footer class="wrap">© {new Date().getFullYear()} {site.name}</footer>
 </Base>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.menu')!;
+  const nav = document.querySelector<HTMLElement>('#nav')!;
+  const setOpen = (open: boolean) => button.setAttribute('aria-expanded', String(open));
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+
+  button.addEventListener('click', () => setOpen(!isOpen()));
+  nav.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('header')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+</script>

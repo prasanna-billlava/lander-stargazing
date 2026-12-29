@@ -75,5 +75,19 @@ footer { padding-block: 28px; font-size: 0.9rem; }
   ol li { border-top: 0; border-left: 2px solid var(--moon); padding: 0 0 32px 28px; }
   ol li::before { top: 4px; left: -9px; }
 }
-@media (max-width: 480px) { nav { gap: 18px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Phone menu: a button that opens the links in a panel under the header. */
+.menu { display: none; }
+@media (max-width: 700px) {
+  header { position: relative; z-index: 1; flex-wrap: nowrap; padding-block: 12px; }
+  .logo { padding-block: 8px; }
+  .menu { display: grid; place-content: center; gap: 6px; width: 48px; height: 48px; margin-right: -12px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .menu span { width: 24px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.2s, opacity 0.2s; }
+  .menu[aria-expanded='true'] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .menu[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .menu[aria-expanded='true'] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  nav { display: none; position: absolute; top: 100%; left: max(5vw, 20px); right: max(5vw, 20px); padding: 6px 20px; border-radius: 14px; background: var(--teal); box-shadow: 0 16px 40px #0008; }
+  .menu[aria-expanded='true'] + nav { display: block; }
+  nav a { display: block; padding-block: 14px; font-size: 1.15rem; }
+  nav a + a { border-top: 1px solid #f7f3da33; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .menu span { transition: none; } }
